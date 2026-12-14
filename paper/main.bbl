@@ -1,0 +1,120 @@
+\begin{thebibliography}{20}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Barab{\'a}si and Albert(1999)]{barabasi1999}
+Albert-L{\'a}szl{\'o} Barab{\'a}si and R{\'e}ka Albert.
+\newblock Emergence of scaling in random networks.
+\newblock \emph{Science}, 286\penalty0 (5439):\penalty0 509--512, 1999.
+
+\bibitem[Clauset et~al.(2009)Clauset, Shalizi, and Newman]{clauset2009}
+Aaron Clauset, Cosma~Rohilla Shalizi, and M.~E.~J. Newman.
+\newblock Power-law distributions in empirical data.
+\newblock \emph{SIAM Review}, 51\penalty0 (4):\penalty0 661--703, 2009.
+
+\bibitem[Cliff(1993)]{cliff1993}
+Norman Cliff.
+\newblock Dominance statistics: Ordinal analyses to answer ordinal questions.
+\newblock \emph{Psychological Bulletin}, 114\penalty0 (3):\penalty0 494--509,
+  1993.
+
+\bibitem[Efron(1979)]{efron1979}
+Bradley Efron.
+\newblock Bootstrap methods: Another look at the jackknife.
+\newblock \emph{Annals of Statistics}, 7\penalty0 (1):\penalty0 1--26, 1979.
+
+\bibitem[Gini(1912)]{gini1912}
+Corrado Gini.
+\newblock \emph{Variabilit{\`a} e Mutabilit{\`a}}.
+\newblock Tipografia di Paolo Cuppini, Bologna, 1912.
+
+\bibitem[Laird and Ware(1982)]{laird1982}
+Nan~M. Laird and James~H. Ware.
+\newblock Random-effects models for longitudinal data.
+\newblock \emph{Biometrics}, 38\penalty0 (4):\penalty0 963--974, 1982.
+
+\bibitem[Liang and Zeger(1986)]{liang1986}
+Kung-Yee Liang and Scott~L. Zeger.
+\newblock Longitudinal data analysis using generalized linear models.
+\newblock \emph{Biometrika}, 73\penalty0 (1):\penalty0 13--22, 1986.
+
+\bibitem[Lorenz(1905)]{lorenz1905}
+Max~O. Lorenz.
+\newblock Methods of measuring the concentration of wealth.
+\newblock \emph{Publications of the American Statistical Association},
+  9\penalty0 (70):\penalty0 209--219, 1905.
+
+\bibitem[Mann and Whitney(1947)]{mann1947}
+Henry~B. Mann and Donald~R. Whitney.
+\newblock On a test of whether one of two random variables is stochastically
+  larger than the other.
+\newblock \emph{Annals of Mathematical Statistics}, 18\penalty0 (1):\penalty0
+  50--60, 1947.
+
+\bibitem[Merton(1968)]{merton1968}
+Robert~K. Merton.
+\newblock The {M}atthew effect in science.
+\newblock \emph{Science}, 159\penalty0 (3810):\penalty0 56--63, 1968.
+
+\bibitem[Rubin(1987)]{rubin1987}
+Donald~B. Rubin.
+\newblock \emph{Multiple Imputation for Nonresponse in Surveys}.
+\newblock Wiley, New York, 1987.
+
+\bibitem[Salganik et~al.(2006)Salganik, Dodds, and Watts]{salganik2006}
+Matthew~J. Salganik, Peter~Sheridan Dodds, and Duncan~J. Watts.
+\newblock Experimental study of inequality and unpredictability in an
+  artificial cultural market.
+\newblock \emph{Science}, 311\penalty0 (5762):\penalty0 854--856, 2006.
+
+\bibitem[Seabold and Perktold(2010)]{seabold2010}
+Skipper Seabold and Josef Perktold.
+\newblock statsmodels: Econometric and statistical modeling with {P}ython.
+\newblock In \emph{Proceedings of the 9th Python in Science Conference}, pages
+  92--96, 2010.
+
+\bibitem[Sen(1968)]{sen1968}
+Pranab~Kumar Sen.
+\newblock Estimates of the regression coefficient based on {K}endall's tau.
+\newblock \emph{Journal of the American Statistical Association}, 63\penalty0
+  (324):\penalty0 1379--1389, 1968.
+
+\bibitem[{SoundCloud}(2026)]{soundcloud2026}
+{SoundCloud}.
+\newblock Public artist and track pages.
+\newblock \url{https://soundcloud.com}, 2026.
+\newblock Accessed 14--15 December 2026.
+
+\bibitem[Szabo and Huberman(2010)]{szabo2010}
+Gabor Szabo and Bernardo~A. Huberman.
+\newblock Predicting the popularity of online content.
+\newblock \emph{Communications of the ACM}, 53\penalty0 (8):\penalty0 80--88,
+  2010.
+
+\bibitem[Theil(1950)]{theil1950}
+Henri Theil.
+\newblock A rank-invariant method of linear and polynomial regression analysis,
+  {I}.
+\newblock \emph{Proceedings of the Koninklijke Nederlandse Akademie van
+  Wetenschappen}, 53:\penalty0 386--392, 1950.
+
+\bibitem[Vuong(1989)]{vuong1989}
+Quang~H. Vuong.
+\newblock Likelihood ratio tests for model selection and non-nested hypotheses.
+\newblock \emph{Econometrica}, 57\penalty0 (2):\penalty0 307--333, 1989.
+
+\bibitem[Wu and Huberman(2007)]{wu2007}
+Fang Wu and Bernardo~A. Huberman.
+\newblock Novelty and collective attention.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 104\penalty0
+  (45):\penalty0 17599--17601, 2007.
+
+\bibitem[Zipf(1949)]{zipf1949}
+George~Kingsley Zipf.
+\newblock \emph{Human Behavior and the Principle of Least Effort}.
+\newblock Addison-Wesley, Cambridge, MA, 1949.
+
+\end{thebibliography}

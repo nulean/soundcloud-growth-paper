@@ -1,0 +1,214 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,graphicx,caption,float}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\newcommand{\Syy}{Syy}
+\title{\textbf{Age, Attention and Momentum:}\\ A Quantitative Study of SoundCloud Growth in an Underground Rap Scene}
+\author{nulea}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Lifetime play counts on SoundCloud mix two things: how good a release was at attracting listeners, and how long it has had to do so. Using 684 unique public tracks from twelve artist and label pages in one underground rap scene and a site search, including 62 songs by the artist suban, I separate these two forces. Plays grow sublinearly with track age, $P \propto a^{\beta}$ with $\hat\beta = 0.42$ (95\% CI 0.40--0.42 across age imputations), which lets every track be rescaled to a common \emph{180-day-equivalent} play count. On that scale, suban's releases from the last thirteen months out-perform \Syy's by a factor of $5.0$ (bootstrap 95\% CI $3.4$--$8.0$; Mann--Whitney $p = 3.4\times10^{-7}$; Cliff's $\delta = 0.75$), while \Syy's age-adjusted plays fall by 29\% per year of release time (CI 15--40\%). A linear mixed-effects model shows that follower count (elasticity $0.39$) and posting gaps matter, that ALL-CAPS titles ($-35\%$) and generic genre tags ($-30\%$) are associated with fewer plays, and that collaboration markers have no robust effect. Across pages, upload cadence correlates strongly with momentum (Spearman $\rho = 0.79$, $p = 0.003$, $n = 11$). Play counts have a power-law tail with exponent $\hat\alpha = 2.12 \pm 0.07$, so a few releases dominate every catalog. I close with practical implications for an emerging producer.
+\end{abstract}
+
+\section{Introduction}
+Online cultural markets are famously unequal: small differences in early attention compound into very large differences in final popularity \citep{salganik2006,merton1968,barabasi1999}. For an independent producer the practical question is narrower. Given the public numbers on an artist's page, \emph{who is actually growing, and what do their uploads have in common?}
+
+Answering this is harder than comparing play counts. A song posted four years ago has had roughly 1{,}500 days to collect plays, a song posted last week has had seven, and SoundCloud's public pages only show the lifetime total. Naively, every artist looks like they are declining, because their newest tracks are always their smallest. This paper builds an age-adjusted measure of performance and uses it to study growth across a set of artists in one scene, with a focus on a direct comparison between two artists, \Syy\ and suban.
+
+\paragraph{Contributions.} (i) A public-page dataset of 684 tracks with plays, likes, reposts and comments; (ii) an estimate of how plays scale with age that carries the uncertainty of SoundCloud's coarse ``posted X ago'' dates; (iii) per-artist momentum estimates with bootstrap intervals; (iv) a mixed-effects model of title and posting features; and (v) a description of the heavy-tailed shape of play counts.
+
+\section{Related work}
+Popularity of online content tends to follow heavy-tailed distributions \citep{zipf1949,clauset2009}, often explained by cumulative advantage or preferential attachment \citep{barabasi1999,merton1968}. Experimental evidence shows that social influence increases both inequality and unpredictability of success \citep{salganik2006}. Attention to new items decays over time \citep{wu2007}, and early popularity, measured on a logarithmic scale, predicts later popularity well \citep{szabo2010}. This paper applies those ideas to a small, real music scene using only public counts.
+
+\section{Data}
+\subsection{Collection}
+All data come from public SoundCloud pages viewed without signing in on 14--15 December 2026 \citep{soundcloud2026}. For each page I recorded follower count and every visible track's title, relative post date, plays, likes, reposts and comments. Pages were chosen from the author's own listening: the uploaders the author has liked most, plus label and collective pages that host many releases. Catalogs were read in full where they had at most 150 tracks; for four large catalogs (akoge, kynlary, axxturel, zai) the newest 34--100 tracks were collected. Because suban mostly releases on other people's pages, suban's songs were gathered with SoundCloud's own search (121 results scanned, 49 with ``suban'' in the title) and from the pages above, giving 62 unique suban songs.
+
+\begin{table}[!htbp]\centering\small
+\caption{Pages in the study. \emph{Eq.\ plays} is the median 180-day-equivalent play count (Section~\ref{sec:age}). Followers marked $^\dagger$ were shown rounded (e.g.\ 14.3K).}
+\label{tab:data}
+\begin{tabular}{lrrrrrr}\toprule
+Page & Followers & Tracks listed & Collected & Median plays & Eq.\ plays & Gini \\\midrule
+axxturel & 94{,}300$^\dagger$ & 909 & 50 & 46{,}204 & 35{,}684 & 0.42\\
+akoge & 14{,}300$^\dagger$ & 717 & 100 & 3{,}105 & 4{,}641 & 0.43\\
+kynlary & 13{,}500$^\dagger$ & 462 & 80 & 16{,}125 & 17{,}438 & 0.38\\
+zai & 11{,}200$^\dagger$ & 165 & 34 & 25{,}217 & 35{,}437 & 0.28\\
+Trap Finesse Cult & 9{,}921 & 56 & 56 & 56{,}288 & 44{,}818 & 0.54\\
+\Syy & 4{,}825 & 75 & 75 & 13{,}770 & 7{,}000 & 0.67\\
+jirachi & 3{,}867 & 48 & 48 & 10{,}108 & 10{,}019 & 0.41\\
+ahst & 2{,}941 & 144 & 117 & 5{,}825 & 4{,}294 & 0.62\\
+pichuu & 2{,}141 & 19 & 19 & 30{,}327 & 16{,}918 & 0.62\\
+stray66 & 849 & 18 & 18 & 5{,}661 & 5{,}295 & 0.43\\
+gallery & 795 & 25 & 25 & 9{,}258 & 10{,}429 & 0.56\\
+mas & 199 & 24 & 24 & 2{,}713 & 2{,}545 & 0.61\\\midrule
+suban (search + pages) & -- & -- & 62 & 24{,}644 & 24{,}218 & 0.61\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Dates as intervals}
+SoundCloud shows only rounded relative dates (``3 months ago'', ``1 year ago''). I treat each date as an interval $[L_i, U_i]$ of possible ages in days. For example ``$n$ months ago'' maps to $[(n-\tfrac12)\cdot 30.44,\ (n+\tfrac12)\cdot 30.44]$ and ``1 year ago'' to $[320, 548]$. Point estimates use the label's nominal age $a_i$; uncertainty is propagated by drawing $\log a_i \sim \mathcal{U}(\log L_i, \log U_i)$ and refitting, in the spirit of multiple imputation \citep{rubin1987}.
+
+\subsection{Title features}
+From each title I derived binary flags: a collaboration marker (\texttt{x}, \texttt{ft}, \texttt{feat}, \texttt{\&}, \texttt{+}, \texttt{@}), a producer credit (\texttt{prod}), a hashtag, an emoji or decorative symbol, and an ALL-CAPS title; plus whether a genre tag was set and the gap in days since the page's previous upload.
+
+\subsection{Dormant uploads}
+One page (ahst) contains 44 tracks older than a month with fewer than 100 plays (median 4 plays, against 5{,}825 for its other tracks). These plain-titled uploads behave like a separate population, likely bulk or archive uploads that never reached followers' feeds. They are excluded from the main models and examined in a sensitivity analysis (Section~\ref{sec:robust}).
+
+\section{Methods}
+\subsection{Age scaling and age-adjusted plays}\label{sec:age}
+Let $P_{ij}$ be the lifetime plays of track $i$ on page $j$ and $a_{ij}$ its age. I fit
+\begin{equation}
+\log_{10} P_{ij} = \alpha_j + \beta \log_{10} a_{ij} + \varepsilon_{ij},
+\end{equation}
+with a fixed effect $\alpha_j$ per page and standard errors clustered by page \citep{liang1986}. The page effects absorb differences in audience size, so $\beta$ is identified from how plays rise with age \emph{within} each page. The \emph{180-day-equivalent} play count of a track is then
+\begin{equation}
+\tilde P_{ij} = P_{ij}\left(\frac{180}{a_{ij}}\right)^{\hat\beta}, \qquad
+y_{ij} = \log_{10}\tilde P_{ij} = \log_{10} P_{ij} - \hat\beta\,(\log_{10} a_{ij} - \log_{10}180),
+\end{equation}
+the number of plays the track would be expected to have if every track were exactly six months old.
+
+\subsection{Momentum}
+For each page with at least 12 tracks spanning at least 150 days, momentum is the Theil--Sen slope \citep{theil1950,sen1968} of $y$ on release time $\tau = -a/365.25$ (years):
+\begin{equation}
+\hat\theta_j = \operatorname*{median}_{k<l}\ \frac{y_l - y_k}{\tau_l - \tau_k},
+\end{equation}
+a robust estimator that ignores a few viral outliers. A yearly multiplier of $10^{\hat\theta_j}$ means that tracks released a year later get $10^{\hat\theta_j}$ times the age-adjusted plays. Confidence intervals come from 1{,}000 bootstrap resamples \citep{efron1979}, each with freshly imputed ages.
+
+\subsection{Mixed-effects model}
+To estimate the association of title and posting features with plays, I fit a linear mixed model \citep{laird1982} with a random intercept per page:
+\begin{equation}
+\log_{10} P_{ij} = \gamma_0 + \beta\log_{10} a_{ij} + \delta \log_{10} F_j + \sum_{k}\lambda_k x_{kij} + u_j + \varepsilon_{ij},\quad u_j\sim\mathcal N(0,\tau^2),\ \varepsilon_{ij}\sim\mathcal N(0,\sigma^2),
+\end{equation}
+where $F_j$ is the page's follower count and $x_{kij}$ are the features above. A coefficient $\lambda$ corresponds to a $100(10^{\lambda}-1)\%$ change in plays. The intraclass correlation $\tau^2/(\tau^2+\sigma^2)$ measures how much of the variance lies between pages. Models were fitted with \texttt{statsmodels} \citep{seabold2010}.
+
+\subsection{Two-artist comparison}
+\Syy\ and suban are compared on tracks at most 400 days old using the Mann--Whitney $U$ test \citep{mann1947}, Cliff's dominance statistic $\delta = P(Y_U > Y_S) - P(Y_U < Y_S)$ \citep{cliff1993}, and a bootstrap interval for the ratio of median 180-day-equivalent plays.
+
+\subsection{Inequality and tails}
+Concentration within catalogs is summarised with Lorenz curves \citep{lorenz1905} and the Gini coefficient \citep{gini1912},
+\begin{equation}
+G = \frac{\sum_{i=1}^{n}(2i-n-1)\,x_{(i)}}{n\sum_{i} x_{(i)}}.
+\end{equation}
+For the pooled distribution I fit a continuous power law $p(x) = \frac{\alpha-1}{x_{\min}}\left(\frac{x}{x_{\min}}\right)^{-\alpha}$ for $x\ge x_{\min}$ following \citet{clauset2009}: $\hat\alpha = 1 + n\left[\sum_i \ln(x_i/x_{\min})\right]^{-1}$, with $x_{\min}$ chosen to minimise the Kolmogorov--Smirnov distance, and compare it with a lognormal by Vuong's test \citep{vuong1989}.
+
+\subsection{Engagement scaling}
+Likes and comments are modelled as $\log_{10} L_{ij} = \kappa \log_{10} P_{ij} + \alpha_j + \varepsilon_{ij}$. A value $\kappa<1$ means that like rates fall as tracks get bigger.
+
+\section{Results}
+\subsection{Plays grow with age, but slowly}
+Figure~\ref{fig:age} shows lifetime plays against age. Within pages, $\hat\beta = 0.42$ (clustered SE $0.10$, within-model $R^2 = 0.60$); across 300 age imputations the estimate ranges from $0.40$ to $0.42$. Doubling a track's age therefore multiplies its expected plays by only $2^{0.42}\approx 1.34$. A quadratic term in $\log a$ is positive ($0.097$, $p = 0.02$), meaning older tracks still gain more than a pure power law implies, which is consistent with catalogs being rediscovered through playlists and new releases.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.82\linewidth]{figures/fig_age.pdf}
+\caption{Lifetime plays against track age (both log scale). Ages are jittered within their date intervals. The dashed line is the within-page power-law fit.}\label{fig:age}
+\end{figure}
+
+\subsection{\Syy\ versus suban}
+Table~\ref{tab:vs} and Figure~\ref{fig:vs} give the direct comparison. Over the last thirteen months suban's songs earn a median of 21{,}952 plays against 6{,}039 for \Syy. After age adjustment the gap is a factor of $5.0$ (95\% CI $3.4$--$8.0$). The ordinal evidence is just as strong: a randomly chosen recent suban song beats a randomly chosen recent \Syy\ song in age-adjusted plays far more often than not ($\delta = 0.75$).
+
+\begin{table}[!htbp]\centering\small
+\caption{\Syy\ versus suban, tracks released in the last 400 days.}\label{tab:vs}
+\begin{tabular}{lrr}\toprule
+ & \Syy & suban \\\midrule
+Tracks & 22 & 54\\
+Median lifetime plays & 6{,}039 & 21{,}952\\
+Median 180-day-equivalent plays & 4{,}854 & 22{,}619\\\midrule
+Ratio of medians (suban / \Syy), 95\% CI & \multicolumn{2}{c}{$5.0\ \ [3.4,\ 8.0]$}\\
+Mann--Whitney $U$, $p$ & \multicolumn{2}{c}{$1040,\ \ 3.4\times10^{-7}$}\\
+Cliff's $\delta$ & \multicolumn{2}{c}{$0.75$ (large)}\\\bottomrule
+\end{tabular}
+\end{table}
+
+\Syy's decline is steady rather than sudden. The age-adjusted median falls from about 23{,}900 for tracks released 3--5 years ago, to 7{,}000 (2--3 years), 5{,}000 (1--2 years) and 2{,}900 (3--6 months). The Theil--Sen momentum is $-29\%$ per year (95\% CI $-40\%$ to $-15\%$). suban's level is high and broadly flat across release windows (19{,}600--50{,}500). suban's fitted slope is negative ($-50\%$ per year, CI $-69\%$ to $-6\%$), but this is driven by songs only days old and by search ranking, which surfaces older hits more readily, so I do not read it as a real decline. Within suban's catalog, songs hosted on pages with more followers do better (Spearman $\rho = 0.59$, $p = 0.002$, $n = 26$).
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.82\linewidth]{figures/fig_syy_suban.pdf}
+\caption{Median 180-day-equivalent plays by release window, with 95\% bootstrap intervals. Windows with fewer than three tracks are omitted.}\label{fig:vs}
+\end{figure}
+
+\subsection{Who is growing}
+Figure~\ref{fig:mom} ranks all pages by momentum. akoge ($\times 2.96$ per year, CI $1.24$--$7.46$), zai ($\times 2.80$) and jirachi ($\times 1.70$, CI $1.14$--$2.91$) are rising; Trap Finesse Cult, kynlary and ahst are roughly flat to slightly rising; \Syy\ is the clearest decliner. Pages that upload more often tend to have stronger momentum (Spearman $\rho = 0.79$, $p = 0.003$, $n = 11$). akoge uploads about 17 tracks a month, kynlary and zai about 6, \Syy\ fewer than one.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.72\linewidth]{figures/fig_momentum.pdf}
+\caption{Momentum: yearly multiplier on age-adjusted plays (Theil--Sen slope, 95\% bootstrap CI with age imputation).}\label{fig:mom}
+\end{figure}
+
+\subsection{What uploads have in common}
+Table~\ref{tab:mm} and Figure~\ref{fig:eff} report the mixed model ($n = 602$ tracks, 12 pages). The intraclass correlation is $0.34$: about a third of the variation in log plays is \emph{who} uploaded the track. Ten times more followers goes with $2.5\times$ the plays ($\hat\delta = 0.39$). Holding page and age fixed, ALL-CAPS titles are associated with 35\% fewer plays and a set genre tag (in practice the generic ``Hip-hop \& Rap'') with 30\% fewer. Emoji or decorative symbols are associated with 30\% more, and a tenfold longer gap since the previous upload with 13\% more per track. Collaboration markers, producer credits and hashtags show no reliable association.
+
+\begin{table}[!htbp]\centering\small
+\caption{Linear mixed model for $\log_{10}$ plays (REML, random intercept per page).}\label{tab:mm}
+\begin{tabular}{lrrrr}\toprule
+Term & $\hat b$ & SE & $p$ & Effect on plays \\\midrule
+$\log_{10}$ age & 0.498 & 0.046 & $<0.001$ & $\times 1.41$ per doubling\\
+$\log_{10}$ followers & 0.394 & 0.112 & $<0.001$ & $\times 2.48$ per $10\times$\\
+Collab marker & 0.022 & 0.039 & 0.57 & $+5\%$\\
+Producer credit & 0.055 & 0.038 & 0.15 & $+14\%$\\
+Hashtag & $-0.026$ & 0.052 & 0.61 & $-6\%$\\
+Emoji / symbol & 0.114 & 0.049 & 0.02 & $+30\%$\\
+ALL-CAPS title & $-0.188$ & 0.049 & $<0.001$ & $-35\%$\\
+Genre tag set & $-0.153$ & 0.046 & 0.001 & $-30\%$\\
+$\log_{10}$ gap since last upload & 0.053 & 0.025 & 0.04 & $+13\%$ per $10\times$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.72\linewidth]{figures/fig_effects.pdf}
+\caption{Feature effects from the mixed model with 95\% confidence intervals.}\label{fig:eff}
+\end{figure}
+
+\subsection{A few tracks carry every catalog}
+Plays are highly concentrated (Figure~\ref{fig:tail}). The pooled Gini coefficient is $0.67$; the top 10\% of \Syy's tracks hold 62\% of that page's plays. Above $x_{\min}\approx 19{,}400$ plays, the pooled distribution follows a power law with $\hat\alpha = 2.12\pm0.07$ (229 tracks, KS $D = 0.039$), preferred over a lognormal in the tail (Vuong $z = 3.5$, $p<0.001$). An exponent near 2 means the largest hit in a catalog is typically comparable to the sum of many ordinary releases.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.42\linewidth]{figures/fig_lorenz.pdf}\hfill
+\includegraphics[width=0.42\linewidth]{figures/fig_ccdf.pdf}
+\caption{Left: Lorenz curves of plays. Right: complementary CDF of plays with the fitted power-law tail.}\label{fig:tail}
+\end{figure}
+
+\subsection{Engagement does not scale one-for-one}
+Likes scale as $L\propto P^{0.84\pm0.01}$ and comments as $C\propto P^{0.69\pm0.07}$ (within pages). Each tenfold increase in plays therefore comes with a 31\% lower like rate and a 51\% lower comment rate (Figure~\ref{fig:eng}). Small tracks are listened to mostly by core fans; big tracks reach casual listeners. \Syy\ and pichuu have the lowest like rates (about 18 per 1{,}000 plays), stray66 and zai the highest engagement.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.42\linewidth]{figures/fig_engagement.pdf}
+\caption{Likes per 1{,}000 plays against plays. Blue: \Syy; orange: suban; grey: other pages.}\label{fig:eng}
+\end{figure}
+
+\subsection{Robustness}\label{sec:robust}
+Including ahst's 44 dormant uploads changes the title results sharply: the emoji effect jumps to $+995\%$ and collaboration markers to $+64\%$, because nearly all dormant uploads have plain titles. Dropping ahst entirely leaves the ALL-CAPS effect intact ($-36\%$, $p<0.001$) but weakens the emoji effect ($+24\%$, $p = 0.06$). I therefore treat the ALL-CAPS and genre-tag results as the most robust title findings and the emoji result as suggestive. The age exponent is stable across imputations (0.40--0.42).
+
+\section{Limitations}
+\begin{itemize}\itemsep0pt
+\item \textbf{Lifetime counts only.} Public pages do not show plays over time, so growth is inferred across tracks of different ages, not measured directly on one track.
+\item \textbf{Coarse dates.} ``1 year ago'' can mean anything from about 11 to 18 months. Imputation carries this into the intervals but cannot remove it.
+\item \textbf{Sampling.} Pages were chosen from the author's listening, large catalogs were truncated to recent tracks, and suban's songs come partly from search ranking. Deleted or private tracks are invisible, so successful catalogs may look better than they were (survivorship).
+\item \textbf{Correlation, not causation.} Title features are chosen by artists, so their effects may reflect artist style or audience rather than the title itself.
+\item \textbf{Small numbers of pages.} Cross-page correlations rest on 11--12 pages.
+\end{itemize}
+
+\section{Implications for an emerging producer}
+\begin{enumerate}\itemsep0pt
+\item \textbf{Post often and steadily.} Cadence is the strongest page-level correlate of momentum in this scene. Growing pages upload every few days.
+\item \textbf{Get on bigger pages.} suban's numbers come largely from placements on established pages, and songs on bigger hosts do better. Producer placements are the fastest route to an audience before one's own page grows.
+\item \textbf{Upload as real releases.} Bulk or plainly titled archive uploads can sit at single-digit plays. Each upload should be a proper post with a scene-style title.
+\item \textbf{Skip ALL-CAPS and the generic genre tag.} Both are associated with fewer plays; scene-specific styling is associated with more.
+\item \textbf{Judge releases at the same age.} Compare a new track with older ones using 180-day-equivalent plays, not raw totals.
+\item \textbf{Expect a few hits.} With a tail exponent near 2, most tracks will be small; consistency increases the chance of the rare large one.
+\end{enumerate}
+
+\section{Conclusion}
+Once track age is accounted for, the public numbers tell a clear story. suban's recent work earns about five times \Syy's on a like-for-like basis, \Syy's age-adjusted plays have declined steadily for several years, and the pages that are growing are the ones that post most often. Within this scene, success is highly concentrated and engagement thins out as tracks grow. A natural next step is to record play counts on a fixed schedule, which would turn these cross-sectional estimates into true growth curves.
+
+\section*{Data and code}
+Raw and cleaned data (CSV) and the analysis scripts accompany this paper in the \texttt{soundcloud-research} folder.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}
